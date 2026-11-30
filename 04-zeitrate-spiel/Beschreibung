@@ -2,15 +2,17 @@
 
 ## Beschreibung
 
-Beim Zeitrate-Spiel wird eine zweistellige 7-Segment-Anzeige verwendet, um die vergangene Zeit darzustellen. Die beiden Anzeigen werden über den ATtiny824 angesteuert. Da die Segmente beider Anzeigen miteinander verbunden sind, werden die Anzeigen über zwei Transistoren abwechselnd aktiviert. Dadurch können mit wenigen I/O-Pins beide Stellen der Anzeige angesteuert werden.
+Das Zeitrate-Spiel ist ein Geschicklichkeitsspiel, das das eigene Zeitgefühl auf die Probe stellt. 
+Der Spieler muss eine vorgegebene Zeit möglichst genau abschätzen, ohne dabei auf eine Uhr oder andere technische Hilfsmittel zurückzugreifen. 
+Die Leiterplatte besitzt dafür eine zweistellige 7-Segment-Anzeige und einen einzigen Taster.
 
-## Bedienung und Funktionsweise
+Nach dem Einstecken erzeugt der Mikrocontroller eine zufällige Zielzeit in Sekunden mit einer Nachkommastelle und zeigt sie auf der Anzeige an. 
+Der Spieler prägt sich diesen Wert ein und startet die Messung mit dem ersten Tastendruck. Die Anzeige verschwindet, und im Hintergrund läuft die 
+Zeitmessung weiter. Nun versucht der Spieler, die Zielzeit im Kopf mitzuzählen bzw. abzuschätzen, und beendet die Messung mit dem zweiten 
+Tastendruck, sobald er glaubt, dass die vorgegebene Zeit vergangen ist.
 
-Als Eingabeelement dient ein Taster, der über einen Pull-up-Widerstand mit einem I/O-Pin des ATtiny824 verbunden ist. Durch Betätigen des Tasters wird das Spiel gestartet bzw. die Zeitmessung ausgelöst. Der Mikrocontroller übernimmt dabei die Ansteuerung der 7-Segment-Anzeige sowie die Messung der verstrichenen Zeit.
+Anschließend zeigt der Mikrocontroller die tatsächlich gemessene Zeit auf der Anzeige an. Der Spieler kann sie direkt mit der Zielzeit 
+vergleichen und sieht dadurch sofort, wie nah er dem Ziel gekommen ist. Danach erzeugt der Mikrocontroller automatisch eine neue Zielzeit, und die nächste Runde beginnt.
 
-## Verwendete Hauptbauteile
-
-- Mikrocontroller: ATtiny824
-- Zweistellige 7-Segment-Anzeige
-- 2 × Transistor (Umschaltung der Stellen)
-- 1 × Taster mit Pull-up-Widerstand
+Das Spiel besticht durch seine einfachen Regeln und lässt sich beliebig oft wiederholen. Man kann alleine versuchen, seine Treffsicherheit zu verbessern, 
+oder gegen Freunde antreten, wer die Zielzeit am genauesten trifft. Dadurch eignet es sich gut für Schnupperschüle.
