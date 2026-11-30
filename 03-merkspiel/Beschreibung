@@ -2,12 +2,20 @@
 
 ## Beschreibung
 
-Beim Merkspiel wird die bereits für „Hau den Lucas" entwickelte Hardware verwendet. Die vier Taster mit den darunterliegenden LEDs sowie der Buzzer bleiben dabei unverändert. Die LEDs zeigen eine zufällige Reihenfolge an, die sich der Spieler merken und anschließend durch Betätigen der entsprechenden Taster wiederholen muss.
+Das Merkspiel ist ein Gedächtnisspiel, bei dem sich der Spieler eine immer länger werdende Abfolge von Lichtsignalen merken und anschließend 
+nachspielen muss. Die Leiterplatte besitzt vier Taster, unter denen jeweils eine LED sitzt. Sie ist identisch mit der Hardware von „Hau den Lukas“, 
+nur die Software unterscheidet sich.
 
-## Unterschied zu „Hau den Lucas"
+Nach dem Einstecken startet das Spiel sofort. Zuerst leuchtet eine einzelne LED kurz auf. 
+Der Spieler muss sich diese merken und den dazugehörigen Taster drücken. Bei jedem Tastendruck leuchtet die entsprechende LED kurz auf und 
+der Buzzer gibt einen Ton aus, dessen Höhe vom gedrückten Taster abhängt. So bekommt der Spieler direkt eine Rückmeldung.
 
-Die Unterschiede zum Spiel „Hau den Lucas" liegen ausschließlich in der Software. Der ATtiny824 steuert die LEDs in einer vorgegebenen Reihenfolge an und wertet anschließend die Eingaben des Spielers aus. Bei einer falschen Eingabe wird über die LEDs und den Buzzer ein Fehlersignal ausgegeben.
+War die Eingabe richtig, wird die Abfolge um eine weitere zufällig gewählte LED verlängert und von Anfang an erneut gezeigt. 
+Der Spieler muss nun die gesamte Reihenfolge wiederholen. Mit jeder Runde wird die Sequenz länger und damit schwieriger.
+Damit das Spiel abwechslungsreich bleibt, leuchtet dieselbe LED höchstens zweimal hintereinander auf.
 
-## Hardware
+Drückt der Spieler einen falschen Taster, blinken alle LEDs im Rhythmus eines fallenden Fehlersignals, das über den Buzzer ausgegeben 
+wird, und das Spiel beginnt mit einer neuen Sequenz von vorne. Schafft der Spieler eine Sequenz mit der maximalen Länge von 20 LEDs, 
+hat er das Spiel gewonnen. Das wird mit einer aufsteigenden Tonfolge und blinkenden LEDs gefeiert, danach startet das Spiel automatisch neu.
 
-Die Hardware (Schaltplan, Leiterplatte und Gehäuse) ist identisch mit dem Projekt [Hau den Lucas](../02-hau-den-lukas/). Die entsprechenden Dateien findest du dort.
+Durch die einfachen Regeln und den steigenden Schwierigkeitsgrad eignet sich das Merkspiel gut für Schnupperschüler und trainiert nebenbei Konzentration und Merkfähigkeit.
