@@ -2,14 +2,10 @@
 
 ## Beschreibung
 
-Beim elektronischen Würfel werden sieben LEDs in der Anordnung eines klassischen Würfels auf der Platine platziert. Dadurch können die gewürfelten Zahlen von eins bis sechs durch unterschiedliche LED-Kombinationen dargestellt werden. Jede LED ist über einen Vorwiderstand mit einem I/O-Pin des ATtiny824 verbunden und kann dadurch einzeln vom Mikrocontroller angesteuert werden.
+Der elektronische Würfel ist eine digitale Variante des klassischen Spielwürfels. Statt mit der Hand zu würfeln, wird die Leiterplatte geschüttelt, und das Ergebnis wird über sieben LEDs angezeigt, die in der typischen Anordnung der Würfelaugen auf der Platine angeordnet sind. Dadurch lassen sich alle Zahlen von eins bis sechs wie bei einem echten Würfel darstellen.
 
-## Funktionsweise
+Als Auslöser dienen zwei parallelgeschaltete Kugel-Kippschalter. Beim Schütteln bewegt sich die Kugel im Inneren der Schalter und öffnet bzw. schließt dabei ständig den Kontakt. Der Mikrocontroller erkennt diese Zustandswechsel und wertet sie als Bewegung. Solange geschüttelt wird, blinken alle LEDs gleichzeitig. Mit anhaltendem Schütteln wird das Blinken immer schneller, wodurch der Eindruck eines „Würfelns“ entsteht. Hört man auf zu schütteln, verlangsamt sich das Blinken wieder, bis es schließlich ausläuft.
 
-Als Auslöser für den Würfelvorgang dient ein **SW-520D-Kippschalter** mit einer integrierten Kugel. Wird der Würfel geschüttelt, verändert die Kugel im Inneren des Schalters ihre Position und sendet dadurch ein Signal, welches vom Mikrocontroller erkannt wird. Nach dem Schütteln wird eine zufällige Zahl zwischen eins und sechs bestimmt und durch die entsprechende Kombination der sieben LEDs dargestellt.
+Sobald das Blinken zur Ruhe gekommen ist, wählt der Mikrocontroller eine zufällige Zahl zwischen eins und sechs aus und zeigt sie durch die passende LED-Kombination an. Das Ergebnis bleibt so lange sichtbar, bis der Würfel erneut geschüttelt wird. Nach dem Einstecken zeigt der Würfel zunächst eine Eins an.
 
-## Verwendete Hauptbauteile
-
-- Mikrocontroller: ATtiny824
-- 7 × LED mit Vorwiderstand
-- Kippschalter SW-520D
+Durch den einfachen Aufbau mit wenigen Bauteilen und der direkten Rückmeldung beim Schütteln eignet sich der elektronische Würfel besonders gut als Einstiegsprojekt für Schnupperschüler. Das Ergebnis lässt sich sofort ausprobieren und kann anschließend wie ein normaler Würfel für Brett- und Gesellschaftsspiele verwendet werden.
