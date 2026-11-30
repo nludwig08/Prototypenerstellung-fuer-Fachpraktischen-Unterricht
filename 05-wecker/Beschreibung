@@ -2,22 +2,20 @@
 
 ## Beschreibung
 
-Beim Wecker übernimmt ein ESP32-C6 die zentrale Steuerung der Schaltung. Die aktuelle Uhrzeit sowie die eingestellte Weckzeit werden über vier 7-Segment-Anzeigen dargestellt. Die Ansteuerung der Anzeigen erfolgt über die gemeinsamen Segmentleitungen und vier Transistoren, welche jeweils eine der vier Stellen aktivieren. Dadurch können alle Anzeigen mit einer begrenzten Anzahl an I/O-Pins betrieben werden.
+Der Wecker ist das komplexeste Projekt der Diplomarbeit und im Gegensatz zu den anderen Spielen ein Gebrauchsgegenstand, den die Schüler nach dem Workshop 
+mit nach Hause nehmen und im Alltag verwenden können. Er zeigt die aktuelle Uhrzeit dauerhaft auf vier 7-Segment-Anzeigen an und weckt den Benutzer zur 
+eingestellten Zeit mit einem Signal des Buzzers.
 
-## Bedienung
+Die Bedienung wurde bewusst einfach gehalten und kommt mit nur drei Tastern aus. Im Normalbetrieb wird die aktuelle Uhrzeit angezeigt. 
+Über einen der Taster gelangt der Benutzer in den Einstellmodus, in dem die Weckzeit in Schritten von 15 Minuten erhöht oder verringert werden kann. 
+Als Standardwert ist eine Weckzeit von 06:30 Uhr hinterlegt. Nach der Bestätigung speichert der Wecker die eingestellte Zeit und kehrt zur Uhrzeitanzeige zurück.
 
-Zur Bedienung des Weckers stehen drei Taster zur Verfügung. Diese sind jeweils über einen Pull-up-Widerstand mit einem Eingang des Mikrocontrollers verbunden und ermöglichen das Einstellen sowie Bedienen des Weckers. Zusätzlich ist ein Buzzer vorhanden, der über einen Transistor vom ESP32-C6 angesteuert wird und beim Erreichen der eingestellten Weckzeit ein akustisches Signal ausgibt.
+Erreicht die Uhr die Weckzeit, ertönt der Buzzer. Der Benutzer kann den Alarm nun auf drei Arten beenden: Er kann ihn einfach ausschalten, 
+sodass der Wecker am nächsten Tag zur selben Zeit erneut klingelt, er kann ihn zusätzlich dauerhaft deaktivieren, oder er kann 
+die Schlummerfunktion (Snooze) nutzen. Bei Snooze verstummt der Alarm und ertönt nach fünf Minuten erneut. Damit man nicht beliebig lange weiterschlafen kann, 
+ist die Schlummerfunktion auf drei Wiederholungen hintereinander begrenzt. Wird danach ein weiteres Mal Snooze gedrückt, gibt der Buzzer 
+einen Fehlerton aus, und der Benutzer muss den Alarm beenden oder deaktivieren.
 
-## Zeitmessung und Stromversorgung
-
-Für die Zeitmessung wird zusätzlich eine Quarzschaltung vorgesehen. Der Quarz dient als präzise Zeitreferenz für den Mikrocontroller und ermöglicht eine möglichst genaue Erfassung der Uhrzeit. Die Stromversorgung erfolgt über eine USB-C-Schnittstelle und wird auf der Platine auf die benötigten Spannungen aufbereitet.
-
-## Verwendete Hauptbauteile
-
-- Mikrocontroller: ESP32-C6
-- 4 × 7-Segment-Anzeige
-- 4 × Transistor (Umschaltung der Stellen)
-- 3 × Taster mit Pull-up-Widerstand
-- Buzzer mit Transistor
-- Quarz
-- USB-C-Buchse mit Spannungsaufbereitung
+Für eine möglichst genaue Zeitbasis sorgt ein externer 32,768-kHz-Uhrenquarz, der die Gangabweichung des internen Oszillators 
+des ESP32 ausgleicht. Dadurch bleibt die Uhrzeit auch über längere Zeit zuverlässig. Da der Wecker mit dem HTL-Logo versehen
+ist und im Alltag genutzt wird, dient er zusätzlich als praktisches Erinnerungsstück an den Workshop.
