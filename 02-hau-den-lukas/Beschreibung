@@ -2,10 +2,19 @@
 
 ## Beschreibung
 
-„Hau den Lukas“ ist ein Reaktionsspiel, bei dem der Spieler möglichst schnell auf aufleuchtende Taster reagieren muss. Die Leiterplatte besitzt vier Taster, unter denen jeweils eine LED sitzt. Das Licht scheint durch den jeweiligen Taster hindurch, sodass sofort erkennbar ist, welcher Taster gedrückt werden soll.
+„Hau den Lukas“ ist ein Reaktionsspiel, bei dem der Spieler möglichst schnell auf aufleuchtende Taster reagieren muss.
+Die Leiterplatte besitzt vier Taster, unter denen jeweils eine LED sitzt. Das Licht scheint durch den jeweiligen Taster hindurch, sodass sofort erkennbar ist, 
+welcher Taster gedrückt werden soll.
 
-Nach dem Einstecken beginnt das Spiel automatisch. Der Mikrocontroller lässt zufällig eine der vier LEDs aufleuchten, und der Spieler muss den dazugehörigen Taster innerhalb einer vorgegebenen Zeit betätigen. Zu Beginn stehen dafür drei Sekunden zur Verfügung. Mit jedem richtigen Tastendruck ertönt ein kurzer Signalton des Buzzers, und das Zeitlimit wird um 0,1 Sekunden verkürzt. Das Spiel wird dadurch immer schneller und anspruchsvoller, bis das Minimum von 0,5 Sekunden erreicht ist. Gleichzeitig steigt die Tonhöhe des Buzzers mit jedem Treffer an, sodass auch akustisch zu hören ist, wie weit man im Spiel gekommen ist. Damit dieselbe LED nicht mehrmals hintereinander aufleuchtet, wählt der Mikrocontroller immer eine andere LED als zuvor aus.
+Nach dem Einstecken beginnt das Spiel automatisch. Der Mikrocontroller lässt zufällig eine der vier LEDs aufleuchten, und der Spieler 
+muss den dazugehörigen Taster innerhalb einer vorgegebenen Zeit betätigen. Zu Beginn stehen dafür drei Sekunden zur Verfügung. 
+Mit jedem richtigen Tastendruck ertönt ein kurzer Signalton des Buzzers, und das Zeitlimit wird um 0,1 Sekunden verkürzt.
+Das Spiel wird dadurch immer schneller und anspruchsvoller, bis das Minimum von 0,5 Sekunden erreicht ist. Gleichzeitig steigt die Tonhöhe 
+des Buzzers mit jedem Treffer an, sodass auch akustisch zu hören ist, wie weit man im Spiel gekommen ist. Damit dieselbe LED nicht mehrmals 
+hintereinander aufleuchtet, wählt der Mikrocontroller immer eine andere LED als zuvor aus.
 
-Drückt der Spieler den falschen Taster oder läuft die Zeit ab, blinken alle LEDs im Rhythmus eines fallenden Fehlersignals, das über den Buzzer ausgegeben wird. Anschließend wird das Zeitlimit auf drei Sekunden zurückgesetzt und das Spiel beginnt von vorne. Das Ziel ist es, möglichst lange fehlerfrei durchzuhalten und dabei immer schneller zu reagieren.
+Drückt der Spieler den falschen Taster oder läuft die Zeit ab, blinken alle LEDs im Rhythmus eines fallenden Fehlersignals, 
+das über den Buzzer ausgegeben wird. Anschließend wird das Zeitlimit auf drei Sekunden zurückgesetzt und das Spiel beginnt von vorne. 
+Das Ziel ist es, möglichst lange fehlerfrei durchzuhalten und dabei immer schneller zu reagieren.
 
 Durch die einfache Bedienung, die leuchtenden Taster und die akustische Rückmeldung eignet sich das Spiel gut für Schnupperschüler und macht auch beim wiederholten Spielen Spaß.
